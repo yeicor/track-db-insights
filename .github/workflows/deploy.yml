@@ -1,0 +1,60 @@
+on:
+  push:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions:
+  contents: "read"
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+
+    steps:
+      - uses: "actions/checkout@v4"
+
+      - uses: "actions/setup-node@v4"
+        with:
+          node-version: "20.x"
+          cache: "npm"
+
+      - run: "npm ci"
+
+      - # We compute the repo name and set Vite's --base dynamically:
+        #  - If the repo is a user/org pages repo (e.g. username.github.io) we use "/"
+        #  - Otherwise we use "/<repo-name>/"
+        env:
+          GITHUB_REPOSITORY: "${{ github.repository }}"
+        run: |
+          set -euo pipefail
+          REPO_NAME=${GITHUB_REPOSITORY#*/}
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            BASE="/"
+          else
+            BASE="/$REPO_NAME/"
+          fi
+          echo "Repository: $REPO_NAME"
+          echo "Using Vite base: $BASE"
+          # Forward --base to the vite build via npm script:
+          npm run build -- --base "$BASE"
+
+      - uses: "actions/upload-pages-artifact@v1"
+        with:
+          path: "./dist" # Vite's default output dir
+
+  deploy:
+    needs: "build"
+    runs-on: "ubuntu-latest"
+
+    permissions:
+      pages: "write"
+      id-token: "write"
+
+    environment:
+      name: "github-pages"
+      url: "${{ steps.deployment.outputs.page_url }}"
+
+    steps:
+      - id: "deployment"
+        uses: "actions/deploy-pages@v4"
