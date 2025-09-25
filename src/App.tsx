@@ -276,9 +276,6 @@ function App() {
             --scrollbar-track: #f1f1f1;
             --scrollbar-thumb: #c1c1c1;
             --scrollbar-thumb-hover: #a8a8a8;
-            --selected-bg: #e3f2fd;
-            --selected-border: #2196f3;
-            --selected-text: #333333;
           }
 
           /* Dark theme */
@@ -299,9 +296,6 @@ function App() {
             --scrollbar-track: #21262d;
             --scrollbar-thumb: #6e7681;
             --scrollbar-thumb-hover: #8b949e;
-            --selected-bg: #1f2937;
-            --selected-border: #58a6ff;
-            --selected-text: #f0f6fc;
           }
 
           .toggle-sidebar-btn:hover {
@@ -314,8 +308,8 @@ function App() {
           }
 
           .upload-zone:hover {
-            background-color: var(--selected-bg) !important;
-            border-color: var(--selected-border) !important;
+            background-color: #f0f8ff !important;
+            border-color: #007bff !important;
           }
 
           /* Scrollbar styling */

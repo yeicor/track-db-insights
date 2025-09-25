@@ -150,22 +150,22 @@ export function FileUpload(props: FileUploadProps) {
         onDrop={handleDrop}
         onClick={openFileDialog}
         style={{
-          border: "2px dashed var(--border-color)",
+          border: "2px dashed #ccc",
           "border-radius": "8px",
           padding: "40px 20px",
           "text-align": "center",
           cursor: "pointer",
           transition: "all 0.3s ease",
-          "background-color": isDragOver() ? "var(--selected-bg)" : "var(--sidebar-bg)",
-          "border-color": isDragOver() ? "var(--selected-border)" : "var(--border-color)",
+          "background-color": isDragOver() ? "#f0f8ff" : "#fafafa",
+          "border-color": isDragOver() ? "#007bff" : "#ccc",
         }}
       >
-        <div class="upload-icon" style={{ "font-size": "48px", "margin-bottom": "16px", color: "var(--secondary-text)" }}>
+        <div class="upload-icon" style={{ "font-size": "48px", "margin-bottom": "16px", color: "#666" }}>
           📁
         </div>
         <div class="upload-text">
-          <h3 style={{ margin: "0 0 8px 0", color: "var(--text-color)" }}>Drop GPX files here or click to browse</h3>
-          <p style={{ margin: "0", color: "var(--secondary-text)", "font-size": "14px" }}>Supports multiple .gpx files</p>
+          <h3 style={{ margin: "0 0 8px 0", color: "#333" }}>Drop GPX files here or click to browse</h3>
+          <p style={{ margin: "0", color: "#666", "font-size": "14px" }}>Supports multiple .gpx files</p>
         </div>
       </div>
 

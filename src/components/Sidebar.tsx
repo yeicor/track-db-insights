@@ -191,7 +191,7 @@ export function Sidebar() {
                       flex: 1,
                       padding: "8px 16px",
                       "background-color": "var(--button-bg)",
-                      color: "var(--button-text)",
+                      color: "white",
                       border: "none",
                       "border-radius": "4px",
                       cursor: "pointer",
@@ -247,9 +247,9 @@ export function Sidebar() {
                         border: "1px solid var(--border-color)",
                         "border-radius": "4px",
                         cursor: "pointer",
-                        "background-color": currentProject()?.id === project.id ? "var(--selected-bg)" : "var(--sidebar-bg)",
-                        "border-color": currentProject()?.id === project.id ? "var(--selected-border)" : "var(--border-color)",
-                        color: currentProject()?.id === project.id ? "var(--selected-text)" : "var(--text-color)",
+                        "background-color": currentProject()?.id === project.id ? "var(--button-bg)" : "var(--sidebar-bg)",
+                        "border-color": currentProject()?.id === project.id ? "var(--button-bg)" : "var(--border-color)",
+                        color: currentProject()?.id === project.id ? "var(--button-text)" : "var(--text-color)",
                         transition: "all 0.2s ease",
                       }}
                     >
@@ -398,8 +398,8 @@ export function Sidebar() {
                           padding: "8px 16px",
                           border: "none",
                           "border-radius": "4px",
-                          "background-color": newProjectName().trim() ? "var(--button-bg)" : "#ccc",
-                          color: "var(--button-text)",
+                          "background-color": newProjectName().trim() ? "#007bff" : "#ccc",
+                          color: "white",
                           cursor: newProjectName().trim() ? "pointer" : "not-allowed",
                           "font-size": "14px",
                         }}
@@ -464,9 +464,9 @@ export function Sidebar() {
                             "margin-bottom": "8px",
                             border: "1px solid var(--border-color)",
                             "border-radius": "4px",
-                            "background-color": selectedTracks().includes(track.id) ? "var(--selected-bg)" : "var(--sidebar-bg)",
-                            "border-color": selectedTracks().includes(track.id) ? "var(--selected-border)" : "var(--border-color)",
-                            color: selectedTracks().includes(track.id) ? "var(--selected-text)" : "var(--text-color)",
+                            "background-color": selectedTracks().includes(track.id) ? "var(--button-bg)" : "var(--sidebar-bg)",
+                            "border-color": selectedTracks().includes(track.id) ? "var(--button-bg)" : "var(--border-color)",
+                            color: selectedTracks().includes(track.id) ? "var(--button-text)" : "var(--text-color)",
                             transition: "all 0.2s ease",
                           }}
                         >
@@ -511,7 +511,7 @@ export function Sidebar() {
                               style={{
                                 padding: "4px 8px",
                                 "background-color": "#dc3545",
-                                color: "var(--button-text)",
+                                color: "white",
                                 border: "none",
                                 "border-radius": "3px",
                                 cursor: "pointer",
@@ -540,10 +540,9 @@ export function Sidebar() {
                   style={{
                     padding: "20px",
                     "text-align": "center",
-                    color: "var(--secondary-text)",
-                    "background-color": "var(--hover-bg)",
+                    color: "#666",
+                    "background-color": "#f8f9fa",
                     "border-radius": "4px",
-                    border: "1px solid var(--border-color)",
                   }}
                 >
                   Select a project to view analysis
@@ -552,7 +551,7 @@ export function Sidebar() {
 
               <Show when={currentProject()}>
                 <div>
-                  <h3 style={{ margin: "0 0 16px 0", "font-size": "16px", color: "var(--text-color)" }}>Project Statistics</h3>
+                  <h3 style={{ margin: "0 0 16px 0", "font-size": "16px", color: "#333" }}>Project Statistics</h3>
 
                   <div
                     style={{
@@ -565,53 +564,49 @@ export function Sidebar() {
                     <div
                       style={{
                         padding: "12px",
-                        "background-color": "var(--hover-bg)",
+                        "background-color": "#f8f9fa",
                         "border-radius": "4px",
                         "text-align": "center",
-                        border: "1px solid var(--border-color)",
                       }}
                     >
                       <div style={{ "font-size": "20px", "font-weight": "bold", color: "#007bff" }}>{currentProject()?.stats.totalTracks || 0}</div>
-                      <div style={{ "font-size": "12px", color: "var(--secondary-text)" }}>Tracks</div>
+                      <div style={{ "font-size": "12px", color: "#666" }}>Tracks</div>
                     </div>
 
                     <div
                       style={{
                         padding: "12px",
-                        "background-color": "var(--hover-bg)",
+                        "background-color": "#f8f9fa",
                         "border-radius": "4px",
                         "text-align": "center",
-                        border: "1px solid var(--border-color)",
                       }}
                     >
                       <div style={{ "font-size": "20px", "font-weight": "bold", color: "#28a745" }}>{formatDistance(currentProject()?.stats.totalDistance || 0)}</div>
-                      <div style={{ "font-size": "12px", color: "var(--secondary-text)" }}>Total Distance</div>
+                      <div style={{ "font-size": "12px", color: "#666" }}>Total Distance</div>
                     </div>
 
                     <div
                       style={{
                         padding: "12px",
-                        "background-color": "var(--hover-bg)",
+                        "background-color": "#f8f9fa",
                         "border-radius": "4px",
                         "text-align": "center",
-                        border: "1px solid var(--border-color)",
                       }}
                     >
                       <div style={{ "font-size": "20px", "font-weight": "bold", color: "#ffc107" }}>{(currentProject()?.stats.totalElevationGain || 0).toFixed(0)}m</div>
-                      <div style={{ "font-size": "12px", color: "var(--secondary-text)" }}>Elevation Gain</div>
+                      <div style={{ "font-size": "12px", color: "#666" }}>Elevation Gain</div>
                     </div>
 
                     <div
                       style={{
                         padding: "12px",
-                        "background-color": "var(--hover-bg)",
+                        "background-color": "#f8f9fa",
                         "border-radius": "4px",
                         "text-align": "center",
-                        border: "1px solid var(--border-color)",
                       }}
                     >
                       <div style={{ "font-size": "20px", "font-weight": "bold", color: "#dc3545" }}>{(currentProject()?.stats.totalPoints || 0).toLocaleString()}</div>
-                      <div style={{ "font-size": "12px", color: "var(--secondary-text)" }}>Total Points</div>
+                      <div style={{ "font-size": "12px", color: "#666" }}>Total Points</div>
                     </div>
                   </div>
 

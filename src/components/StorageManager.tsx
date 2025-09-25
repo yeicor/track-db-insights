@@ -103,10 +103,10 @@ export function StorageManager() {
         onClick={() => setShowManager(true)}
         style={{
           padding: "8px 12px",
-          border: "1px solid var(--border-color)",
+          border: "1px solid #ccc",
           "border-radius": "4px",
           "background-color": storageInfo().percentage > 80 ? "#dc3545" : "#17a2b8",
-          color: "var(--button-text)",
+          color: "white",
           cursor: "pointer",
           "font-size": "12px",
           margin: "8px 0",
@@ -164,16 +164,15 @@ export function StorageManager() {
 
             {/* Storage Usage Overview */}
             <div style={{ "margin-bottom": "24px" }}>
-              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "var(--text-color)" }}>Storage Usage</h3>
+              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "#333" }}>Storage Usage</h3>
               <div
                 style={{
                   width: "100%",
-                  height: "12px",
-                  "background-color": "var(--input-bg)",
-                  "border-radius": "6px",
+                  height: "20px",
+                  "background-color": "#f3f3f3",
+                  "border-radius": "10px",
                   overflow: "hidden",
                   "margin-bottom": "8px",
-                  border: "1px solid var(--border-color)",
                 }}
               >
                 <div
@@ -185,7 +184,7 @@ export function StorageManager() {
                   }}
                 />
               </div>
-              <div style={{ display: "flex", "justify-content": "space-between", "font-size": "14px", color: "var(--secondary-text)" }}>
+              <div style={{ display: "flex", "justify-content": "space-between", "font-size": "14px", color: "#666" }}>
                 <span>{storageInfo().used.toFixed(2)} MB used</span>
                 <span>
                   {storageInfo().percentage}% of ~{(storageInfo().used + storageInfo().available).toFixed(0)} MB
@@ -195,20 +194,9 @@ export function StorageManager() {
 
             {/* Project List */}
             <div style={{ "margin-bottom": "24px" }}>
-              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "var(--text-color)" }}>Projects by Size</h3>
+              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "#333" }}>Projects by Size</h3>
               <Show when={sizeBreakdown.length === 0}>
-                <div
-                  style={{
-                    padding: "20px",
-                    "text-align": "center",
-                    color: "var(--secondary-text)",
-                    "background-color": "var(--hover-bg)",
-                    "border-radius": "4px",
-                    border: "1px solid var(--border-color)",
-                  }}
-                >
-                  No projects found
-                </div>
+                <div style={{ padding: "20px", "text-align": "center", color: "#666", "background-color": "#f8f9fa", "border-radius": "4px" }}>No projects found</div>
               </Show>
 
               <div style={{ "max-height": "300px", "overflow-y": "auto" }}>
@@ -221,9 +209,9 @@ export function StorageManager() {
                         "align-items": "center",
                         padding: "12px",
                         "margin-bottom": "8px",
-                        border: "1px solid var(--border-color)",
+                        border: "1px solid #e0e0e0",
                         "border-radius": "4px",
-                        "background-color": "var(--hover-bg)",
+                        "background-color": "#f8f9fa",
                       }}
                     >
                       <div style={{ flex: 1, "min-width": 0 }}>
@@ -235,7 +223,6 @@ export function StorageManager() {
                             overflow: "hidden",
                             "text-overflow": "ellipsis",
                             "margin-bottom": "4px",
-                            color: "var(--text-color)",
                           }}
                         >
                           {project.name}
@@ -252,7 +239,7 @@ export function StorageManager() {
                             border: "1px solid #17a2b8",
                             "border-radius": "3px",
                             "background-color": "#17a2b8",
-                            color: "var(--button-text)",
+                            color: "white",
                             cursor: "pointer",
                             "font-size": "12px",
                           }}
@@ -266,7 +253,7 @@ export function StorageManager() {
                             border: "1px solid #dc3545",
                             "border-radius": "3px",
                             "background-color": "#dc3545",
-                            color: "var(--button-text)",
+                            color: "white",
                             cursor: "pointer",
                             "font-size": "12px",
                           }}
@@ -282,8 +269,8 @@ export function StorageManager() {
 
             {/* Storage Tips */}
             <div style={{ "margin-bottom": "24px" }}>
-              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "var(--text-color)" }}>Storage Tips</h3>
-              <div style={{ "font-size": "14px", color: "var(--secondary-text)", "line-height": "1.5" }}>
+              <h3 style={{ margin: "0 0 12px 0", "font-size": "16px", color: "#333" }}>Storage Tips</h3>
+              <div style={{ "font-size": "14px", color: "#666", "line-height": "1.5" }}>
                 <ul style={{ margin: "0", "padding-left": "20px" }}>
                   <li>Export old projects before deleting to keep them safe</li>
                   <li>Browser storage limit is typically 5-10 MB per site</li>
@@ -302,8 +289,8 @@ export function StorageManager() {
                   padding: "10px 16px",
                   border: "2px solid #dc3545",
                   "border-radius": "4px",
-                  "background-color": "#dc3545",
-                  color: "var(--button-text)",
+                  "background-color": "var(--sidebar-bg)",
+                  color: "#dc3545",
                   cursor: "pointer",
                   "font-size": "14px",
                   "font-weight": "bold",
